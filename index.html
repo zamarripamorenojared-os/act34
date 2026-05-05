@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Calculadora de Tipo de Cambio</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: sans-serif;
+      background: #f4f4f4;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 1rem;
+    }
+
+    .card {
+      background: white;
+      border-radius: 12px;
+      border: 1px solid #e0e0e0;
+      padding: 2rem;
+      width: 100%;
+      max-width: 420px;
+    }
+
+    h1 {
+      font-size: 20px;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      color: #111;
+    }
+
+    .subtitle {
+      font-size: 13px;
+      color: #666;
+      margin-bottom: 1.5rem;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      color: #555;
+      margin-bottom: 6px;
+    }
+
+    input[type="number"] {
+      width: 100%;
+      padding: 10px 12px;
+      font-size: 15px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      outline: none;
+      transition: border-color 0.2s;
+      margin-bottom: 1rem;
+    }
+
+    input[type="number"]:focus {
+      border-color: #555;
+    }
+
+    button {
+      width: 100%;
+      padding: 11px;
+      font-size: 15px;
+      font-weight: 500;
+      background: white;
+      border: 1px solid #bbb;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    button:hover { background: #f0f0f0; }
+    button:active { transform: scale(0.98); }
+
+    .resultado {
+      display: none;
+      margin-top: 1.25rem;
+      padding: 1rem 1.25rem;
+      background: #f7f9fb;
+      border-radius: 8px;
+      border-left: 3px solid #4a90d9;
+    }
+
+    .resultado p.label {
+      font-size: 12px;
+      color: #888;
+      margin-bottom: 4px;
+    }
+
+    .resultado p.valor {
+      font-size: 22px;
+      font-weight: 600;
+      color: #111;
+    }
+
+    .resultado p.formula {
+      font-size: 12px;
+      color: #888;
+      margin-top: 6px;
+    }
+
+    .error {
+      color: #c0392b;
+      font-size: 13px;
+      margin-top: 0.75rem;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Tipo de Cambio</h1>
+    <p class="subtitle">Ingresa la cantidad y el tipo de cambio para obtener el resultado.</p>
+
+    <label for="cantidad">Cantidad</label>
+    <input type="number" id="cantidad" placeholder="ej. 100" step="any" min="0" />
+
+    <label for="tasa">Tipo de cambio</label>
+    <input type="number" id="tasa" placeholder="ej. 0.85" step="any" min="0" />
+
+    <button id="calcBtn">Calcular</button>
+
+    <p class="error" id="error">Por favor ingresa valores numéricos válidos.</p>
+
+    <div class="resultado" id="resultado">
+      <p class="label">Resultado</p>
+      <p class="valor" id="resTexto"></p>
+      <p class="formula" id="resFormula"></p>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById('calcBtn').addEventListener('click', function () {
+      const cantidad = parseFloat(document.getElementById('cantidad').value);
+      const tasa = parseFloat(document.getElementById('tasa').value);
+      const errorEl = document.getElementById('error');
+      const resultadoEl = document.getElementById('resultado');
+
+      if (isNaN(cantidad) || isNaN(tasa)) {
+        errorEl.style.display = 'block';
+        resultadoEl.style.display = 'none';
+        return;
+      }
+
+      errorEl.style.display = 'none';
+
+      const resultado = cantidad * tasa;
+
+      document.getElementById('resTexto').textContent = 'El resultado es ' + resultado.toFixed(2);
+      document.getElementById('resFormula').textContent =
+        cantidad + ' × ' + tasa + ' = ' + resultado.toFixed(2);
+
+      resultadoEl.style.display = 'block';
+    });
+  </script>
+</body>
+</html>
